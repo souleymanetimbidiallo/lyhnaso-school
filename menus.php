@@ -7,7 +7,15 @@ $currentSlug = $currentPage === 'page.php' ? (string) ($_GET['slug'] ?? '') : ''
 $siteContent = require __DIR__ . '/site_content.php';
 ?>
 <div id="menu_navigation">
-    <nav aria-label="Navigation principale">
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="hamburger-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+        <span>Menu</span>
+    </button>
+    <nav id="primary-navigation" aria-label="Navigation principale">
         <ul class="primary-menu">
             <li><a href="index.php" <?= $currentPage === 'index.php' ? 'aria-current="page"' : '' ?>>Accueil</a></li>
 

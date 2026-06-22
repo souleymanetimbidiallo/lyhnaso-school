@@ -21,6 +21,7 @@
                     <figcaption>Hommage à l’établissement</figcaption>
                 </figure>
             </main>
+            <?php include __DIR__ . '/footer.php'; ?>
         </div>
     </body>
 </html>

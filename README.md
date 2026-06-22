@@ -67,6 +67,13 @@ L’application lit les variables d’environnement suivantes :
 | `SCHOOL_DB_NAME` | Base de données | `school` |
 | `SCHOOL_DB_USER` | Utilisateur MySQL | `root` |
 | `SCHOOL_DB_PASSWORD` | Mot de passe MySQL | vide |
+| `SCHOOL_ADDRESS` | Adresse affichée dans le pied de page | Kobayah, Ratoma, Conakry |
+| `SCHOOL_PHONE` | Téléphone officiel | vide |
+| `SCHOOL_EMAIL` | Adresse e-mail officielle | vide |
+| `SCHOOL_HOURS` | Horaires d’accueil | invitation à contacter l’administration |
+| `SCHOOL_FACEBOOK_URL` | Page Facebook officielle | vide |
+| `SCHOOL_YOUTUBE_URL` | Chaîne YouTube officielle | vide |
+| `SCHOOL_X_URL` | Compte X officiel | vide |
 
 Exemple pour un environnement local :
 
@@ -101,6 +108,7 @@ http://127.0.0.1:8080
 ├── site_content.php       # Contenus et arborescence des rubriques
 ├── menus.php              # Navigation principale
 ├── en_tete.php            # En-tête partagé
+├── footer.php             # Pied de page global et coordonnées
 ├── site_style.css         # Styles globaux et responsive
 ├── site_javascript.js     # Comportement des sous-menus
 ├── auth.php               # Sessions, utilisateur courant et CSRF

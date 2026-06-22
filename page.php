@@ -90,6 +90,7 @@ if ($page === null) {
                     <a href="contact.php" class="button-link button-link-secondary">Contacter l’établissement</a>
                 </div>
             </main>
+            <?php include __DIR__ . '/footer.php'; ?>
         </div>
     </body>
 </html>

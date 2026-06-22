@@ -19,6 +19,7 @@
                     <li><a href="bulletin.php">Bulletin de notes individuelles</a></li>
                 </ul>
             </main>
+            <?php include __DIR__ . '/footer.php'; ?>
         </div>
     </body>
 </html>

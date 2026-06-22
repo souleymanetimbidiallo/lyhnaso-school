@@ -12,7 +12,20 @@
             <?php include __DIR__ . '/en_tete.php'; ?>
             <?php include __DIR__ . '/menus.php'; ?>
 
-            <div id="image_description" role="img" aria-label="Bannière Lyhnaso-School"></div>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-content">
+                    <p class="hero-eyebrow">De la maternelle au lycée</p>
+                    <h1 id="hero-title">Apprendre, grandir et réussir ensemble</h1>
+                    <p class="hero-intro">Lyhnaso accompagne chaque élève dans un environnement fondé sur le travail, la discipline et l’épanouissement.</p>
+                    <div class="hero-actions">
+                        <a href="connexion.php" class="button-link hero-primary-action">Inscrire un élève</a>
+                        <a href="page.php?slug=presentation" class="button-link hero-secondary-action">Découvrir l’école</a>
+                    </div>
+                </div>
+                <div class="hero-media">
+                    <img src="images/ecole/2.jpg" alt="Entrée du groupe scolaire Lyhnaso" fetchpriority="high"/>
+                </div>
+            </section>
 
             <main class="home-layout">
                 <nav id="sommaire" aria-label="Sommaire de la page">
@@ -48,18 +61,7 @@
                 </aside>
             </main>
 
-            <footer class="site-footer" id="actualites">
-                <section>
-                    <h2>Dernières actualités</h2>
-                    <p>Retrouvez les informations de l’établissement dans la rubrique Articles.</p>
-                    <a href="articles.php">Voir les articles</a>
-                </section>
-                <section>
-                    <h2>Nous contacter</h2>
-                    <p>Une question ou une suggestion ?</p>
-                    <a href="contact.php">Envoyer un message</a>
-                </section>
-            </footer>
+            <?php include __DIR__ . '/footer.php'; ?>
         </div>
     </body>
 </html>

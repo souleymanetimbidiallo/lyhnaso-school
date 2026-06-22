@@ -92,6 +92,7 @@
                 <img src="images/cne/22.jpg" alt="Image 3" class="galerie1" /> 
                 <img src="images/cne/23.jpg" alt="Image 4" class="galerie1" />
             </main>
+            <?php include __DIR__ . '/footer.php'; ?>
         </div>
     </body>
 </html>
