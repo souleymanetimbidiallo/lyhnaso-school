@@ -12,15 +12,20 @@
             <?php include __DIR__ . '/en_tete.php'; ?>
             <?php include __DIR__ . '/menus.php'; ?>
             <main class="content-page video-page">
-                <h1>Vidéos de l’établissement</h1>
+                <header class="page-heading">
+                    <p class="page-eyebrow">Découvrir Lyhnaso</p>
+                    <h1>Vidéos de l’établissement</h1>
+                    <p>Présentation en images du groupe scolaire, de son cadre et de son projet éducatif.</p>
+                </header>
                 <figure>
-                    <video controls preload="metadata" poster="videos/hommage.jpg">
-                        <source src="videos/hommage.mp4" type="video/mp4"/>
+                    <video controls preload="metadata" poster="videos/lyhnaso-spot.jpg" playsinline aria-label="Spot de présentation du groupe scolaire Lyhnaso">
+                        <source src="videos/lyhnaso-spot.mp4" type="video/mp4"/>
                         Votre navigateur ne prend pas en charge la lecture vidéo.
                     </video>
-                    <figcaption>Hommage à l’établissement</figcaption>
+                    <figcaption>Spot de présentation de Lyhnaso</figcaption>
                 </figure>
             </main>
+            <?php include __DIR__ . '/footer.php'; ?>
         </div>
     </body>
 </html>

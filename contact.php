@@ -109,6 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <button type="submit">Envoyer le message</button>
                 </form>
             </main>
+            <?php include __DIR__ . '/footer.php'; ?>
         </div>
     </body>
 </html>

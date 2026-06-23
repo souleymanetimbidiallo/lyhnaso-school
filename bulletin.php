@@ -100,6 +100,7 @@ $coefficientTotal = array_sum(array_column($subjects, 'coefficient'));
                     </div>
                 </form>
             </main>
+            <?php include __DIR__ . '/footer.php'; ?>
         </div>
     </body>
 </html>
