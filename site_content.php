@@ -10,7 +10,7 @@ return [
             'presentation' => [
                 'label' => 'Présentation',
                 'paragraphs' => [
-                    'Le groupe scolaire Hadja Nankolan Souare, dit Lyhnaso, accueille les élèves de la maternelle au lycée à Kobayah.',
+                    'Le groupe scolaire Hadjan Nankolan Souare, dit Lyhnaso, accueille les élèves de la maternelle au lycée à Kobayah.',
                     'Son environnement réunit des salles de classe, des espaces administratifs, des laboratoires, une salle informatique, une bibliothèque et des espaces sportifs.',
                 ],
             ],

@@ -22,11 +22,14 @@ $siteContent = require __DIR__ . '/site_content.php';
             <?php foreach (['ecole', 'enseignement', 'admissions', 'vie-scolaire'] as $menuGroupSlug): ?>
                 <?php
                 $menuGroup = $siteContent[$menuGroupSlug];
-                $menuGroupIsActive = $currentSlug === $menuGroupSlug || isset($menuGroup['children'][$currentSlug]);
+                $menuLabel = $menuGroupSlug === 'enseignement' ? 'Cycles' : $menuGroup['label'];
+                $menuGroupIsActive = $currentSlug === $menuGroupSlug
+                    || isset($menuGroup['children'][$currentSlug])
+                    || ($menuGroupSlug === 'vie-scolaire' && in_array($currentPage, ['images.php', 'videos.php'], true));
                 ?>
                 <li class="has-submenu <?= $menuGroupIsActive ? 'is-active' : '' ?>">
                     <span class="nav-parent-row">
-                        <a href="page.php?slug=<?= e($menuGroupSlug) ?>" <?= $menuGroupIsActive ? 'aria-current="page"' : '' ?>><?= e($menuGroup['label']) ?></a>
+                        <a href="page.php?slug=<?= e($menuGroupSlug) ?>" <?= $menuGroupIsActive ? 'aria-current="page"' : '' ?>><?= e($menuLabel) ?></a>
                         <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-<?= e($menuGroupSlug) ?>">
                             <span class="sr-only">Ouvrir le menu <?= e($menuGroup['label']) ?></span>
                             <span aria-hidden="true">▾</span>
@@ -36,25 +39,16 @@ $siteContent = require __DIR__ . '/site_content.php';
                         <?php foreach ($menuGroup['children'] as $childSlug => $child): ?>
                             <li><a href="page.php?slug=<?= e($childSlug) ?>" <?= $currentSlug === $childSlug ? 'aria-current="page"' : '' ?>><?= e($child['label']) ?></a></li>
                         <?php endforeach; ?>
+                        <?php if ($menuGroupSlug === 'vie-scolaire'): ?>
+                            <li class="submenu-separator" aria-hidden="true"></li>
+                            <li><a href="images.php" <?= $currentPage === 'images.php' ? 'aria-current="page"' : '' ?>>Galerie photos</a></li>
+                            <li><a href="videos.php" <?= $currentPage === 'videos.php' ? 'aria-current="page"' : '' ?>>Galerie vidéos</a></li>
+                        <?php endif; ?>
                     </ul>
                 </li>
             <?php endforeach; ?>
 
             <li><a href="articles.php" <?= $currentPage === 'articles.php' ? 'aria-current="page"' : '' ?>>Actualités</a></li>
-
-            <li class="has-submenu <?= in_array($currentPage, ['images.php', 'videos.php'], true) ? 'is-active' : '' ?>">
-                <span class="nav-parent-row">
-                    <a href="images.php" <?= in_array($currentPage, ['images.php', 'videos.php'], true) ? 'aria-current="page"' : '' ?>>Galerie</a>
-                    <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-galerie">
-                        <span class="sr-only">Ouvrir le menu Galerie</span>
-                        <span aria-hidden="true">▾</span>
-                    </button>
-                </span>
-                <ul class="submenu" id="submenu-galerie">
-                    <li><a href="images.php" <?= $currentPage === 'images.php' ? 'aria-current="page"' : '' ?>>Photos</a></li>
-                    <li><a href="videos.php" <?= $currentPage === 'videos.php' ? 'aria-current="page"' : '' ?>>Vidéos</a></li>
-                </ul>
-            </li>
 
             <?php $successGroup = $siteContent['reussites']; ?>
             <?php $successIsActive = $currentSlug === 'reussites' || isset($successGroup['children'][$currentSlug]); ?>
@@ -79,10 +73,10 @@ $siteContent = require __DIR__ . '/site_content.php';
                 <li class="member-entry"><a href="login.php" class="member-link" <?= $currentPage === 'login.php' ? 'aria-current="page"' : '' ?>>Espace membre</a></li>
             <?php else: ?>
                 <li class="menu-account">
-                    <span class="menu-user">Bonjour <strong><?= e($menuUser['prenom']) ?></strong></span>
+                    <span class="menu-user" title="Connecté en tant que <?= e($menuUser['prenom']) ?>"><?= e($menuUser['prenom']) ?></span>
                     <form method="post" action="logout.php" class="menu-form">
                         <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"/>
-                        <button type="submit">Déconnexion</button>
+                        <button type="submit" aria-label="Se déconnecter">Sortir</button>
                     </form>
                 </li>
             <?php endif; ?>

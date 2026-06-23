@@ -15,12 +15,12 @@ $socialLinks = array_filter([
     'X' => getenv('SCHOOL_X_URL') ?: null,
 ], static fn ($url): bool => is_string($url) && filter_var($url, FILTER_VALIDATE_URL) !== false);
 ?>
-<footer class="global-footer" id="actualites">
+<footer class="global-footer">
     <div class="footer-grid">
         <section>
             <h2>Coordonnées</h2>
             <address>
-                <strong>GS Hadja Nankolan Souare</strong><br/>
+                <strong>GS Hadjan Nankolan Souare</strong><br/>
                 <?= e($schoolAddress) ?>
             </address>
             <?php if ($schoolPhone !== ''): ?>

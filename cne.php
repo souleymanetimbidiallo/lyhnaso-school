@@ -83,8 +83,7 @@ $editions = [
                             <?php $filename = str_pad((string) $photo, 2, '0', STR_PAD_LEFT); ?>
                             <a href="images/cne/<?= $filename ?>.jpg" target="_blank" rel="noopener">
                                 <img src="images/cne/<?= $filename ?>.jpg"
-                                     alt="Présentation du concours national d’épellation — photo <?= $photo ?>"
-                                     decoding="async"/>
+                                     alt="Présentation du concours national d’épellation — photo <?= $photo ?>"/>
                             </a>
                         <?php endfor; ?>
                     </div>

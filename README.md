@@ -1,6 +1,6 @@
 # Lyhnaso-School
 
-Site web du groupe scolaire Hadja Nankolan Souare (« Lyhnaso »), situé à Kobayah. Le projet présente l’établissement, ses niveaux d’enseignement, les admissions, la vie scolaire, les actualités, les galeries et les réussites.
+Site web du groupe scolaire Hadjan Nankolan Souare (« Lyhnaso »), situé à Kobayah. Le projet présente l’établissement, ses niveaux d’enseignement, les admissions, la vie scolaire, les actualités, les galeries et les réussites.
 
 Le site est développé en PHP natif avec MySQL, sans framework ni gestionnaire de dépendances.
 
